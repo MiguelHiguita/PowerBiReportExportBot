@@ -1,0 +1,292 @@
+{
+  "descripcion": "Example of the structure produced by tools/capturar_exportaciones_powerbi.py: the 'Exportar datos' request (POST /powerbi/api/explore/reports/<id>/export/xlsx) of a dashboard visual, with the date replaced by markers (ISO yyyy-mm-dd and dd/mm/yyyy; SIG = next day) and without modelId. All table, column and filter names are fictitious.",
+  "capturado": "2000-01-01 00:00",
+  "fecha_capturada": "01/01/2000",
+  "informes": [
+    {
+      "clave": "despachos_cedi",
+      "visual": "EXAMPLE VISUAL",
+      "marcadores": [
+        "__FECHA_SIG_ISO__",
+        "__FECHA_SIG__"
+      ],
+      "cuerpo": {
+        "exportDataType": 0,
+        "executeSemanticQueryRequest": {
+          "version": "1.0.0",
+          "queries": [
+            {
+              "Query": {
+                "Commands": [
+                  {
+                    "SemanticQueryDataShapeCommand": {
+                      "Query": {
+                        "Version": 2,
+                        "From": [
+                          {
+                            "Name": "s",
+                            "Entity": "Stores",
+                            "Type": 0
+                          },
+                          {
+                            "Name": "p",
+                            "Entity": "Pending Documents",
+                            "Type": 0
+                          },
+                          {
+                            "Name": "c",
+                            "Entity": "Calendar",
+                            "Type": 0
+                          }
+                        ],
+                        "Select": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "s"
+                                }
+                              },
+                              "Property": "STORE_CODE"
+                            },
+                            "Name": "Stores.STORE_CODE",
+                            "NativeReferenceName": "CENTRO"
+                          },
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "s"
+                                }
+                              },
+                              "Property": "STORE_NAME"
+                            },
+                            "Name": "Stores.STORE_NAME",
+                            "NativeReferenceName": "NOMBE COMERCIAL"
+                          },
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "p"
+                                }
+                              },
+                              "Property": "DOC_NUMBER"
+                            },
+                            "Name": "Pending Documents.DOC_NUMBER",
+                            "NativeReferenceName": "NÚMERO"
+                          },
+                          {
+                            "Aggregation": {
+                              "Expression": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "p"
+                                    }
+                                  },
+                                  "Property": "QUANTITY"
+                                }
+                              },
+                              "Function": 0
+                            },
+                            "Name": "Sum(Pending Documents.QUANTITY)",
+                            "NativeReferenceName": "UNIDADES"
+                          },
+                          {
+                            "Aggregation": {
+                              "Expression": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "p"
+                                    }
+                                  },
+                                  "Property": "DAYS_ELAPSED"
+                                }
+                              },
+                              "Function": 0
+                            },
+                            "Name": "Sum(Pending Documents.DAYS_ELAPSED)",
+                            "NativeReferenceName": "DÍAS TRANSCURRIDOS"
+                          }
+                        ],
+                        "Where": [
+                          {
+                            "Condition": {
+                              "And": {
+                                "Left": {
+                                  "Comparison": {
+                                    "ComparisonKind": 2,
+                                    "Left": {
+                                      "Column": {
+                                        "Expression": {
+                                          "SourceRef": {
+                                            "Source": "c"
+                                          }
+                                        },
+                                        "Property": "Date"
+                                      }
+                                    },
+                                    "Right": {
+                                      "Literal": {
+                                        "Value": "datetime'2000-01-01T00:00:00'"
+                                      }
+                                    }
+                                  }
+                                },
+                                "Right": {
+                                  "Comparison": {
+                                    "ComparisonKind": 3,
+                                    "Left": {
+                                      "Column": {
+                                        "Expression": {
+                                          "SourceRef": {
+                                            "Source": "c"
+                                          }
+                                        },
+                                        "Property": "Date"
+                                      }
+                                    },
+                                    "Right": {
+                                      "Literal": {
+                                        "Value": "datetime'__FECHA_SIG_ISO__T00:00:00'"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "Condition": {
+                              "In": {
+                                "Expressions": [
+                                  {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "s"
+                                        }
+                                      },
+                                      "Property": "STATUS"
+                                    }
+                                  }
+                                ],
+                                "Values": [
+                                  [
+                                    {
+                                      "Literal": {
+                                        "Value": "'ACTIVE'"
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "Condition": {
+                              "In": {
+                                "Expressions": [
+                                  {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "s"
+                                        }
+                                      },
+                                      "Property": "COUNTRY"
+                                    }
+                                  }
+                                ],
+                                "Values": [
+                                  [
+                                    {
+                                      "Literal": {
+                                        "Value": "'XX'"
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "Binding": {
+                        "Primary": {
+                          "Groupings": [
+                            {
+                              "Projections": [
+                                0,
+                                1,
+                                2,
+                                3,
+                                4
+                              ],
+                              "Subtotal": 0
+                            }
+                          ]
+                        },
+                        "DataReduction": {
+                          "Primary": {
+                            "Top": {
+                              "Count": 1000000
+                            }
+                          },
+                          "Secondary": {
+                            "Top": {
+                              "Count": 100
+                            }
+                          }
+                        },
+                        "Version": 1
+                      }
+                    }
+                  },
+                  {
+                    "ExportDataCommand": {
+                      "Columns": [
+                        {
+                          "QueryName": "Stores.STORE_CODE",
+                          "Name": "CENTRO"
+                        },
+                        {
+                          "QueryName": "Stores.STORE_NAME",
+                          "Name": "NOMBE COMERCIAL"
+                        },
+                        {
+                          "QueryName": "Pending Documents.DOC_NUMBER",
+                          "Name": "NÚMERO"
+                        },
+                        {
+                          "QueryName": "Sum(Pending Documents.QUANTITY)",
+                          "Name": "UNIDADES"
+                        },
+                        {
+                          "QueryName": "Sum(Pending Documents.DAYS_ELAPSED)",
+                          "Name": "DÍAS TRANSCURRIDOS"
+                        }
+                      ],
+                      "Ordering": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4
+                      ],
+                      "FiltersDescription": "Filtros aplicados: \nDate el o después del 01/01/2000 y antes del __FECHA_SIG__\nSTATUS es ACTIVE\nCOUNTRY es XX"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "cancelQueries": [],
+          "userPreferredLocale": "es"
+        }
+      }
+    }
+  ]
+}
